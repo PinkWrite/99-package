@@ -1,0 +1,7 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: pw99
+Source: https://github.com/PinkWrite/99
+
+Files: *
+Copyright: 2026 Jesse Steele
+License: GPL-3.0-or-later

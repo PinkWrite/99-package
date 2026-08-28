@@ -1,0 +1,4 @@
+#!/bin/sh
+set -e
+echo "Run /usr/share/pw99/pw99-install (passwordless by default). --webroot sets destination; interactive will not ask for it."
+exit 0

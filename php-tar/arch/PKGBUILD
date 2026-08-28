@@ -1,0 +1,22 @@
+pkgname=pw99-tar
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="PinkWrite 99 (PHP + MariaDB)"
+url="https://github.com/PinkWrite/99"
+arch=('any')
+license=('GPL3')
+depends=('php' 'php-fpm' 'mariadb' 'nginx')
+makedepends=()
+conflicts=('pw99' 'pw99-git' 'pw99-tar')
+replaces=('pw99' 'pw99-git' 'pw99-tar')
+source=("https://github.com/PinkWrite/99/archive/refs/heads/master.tar.gz")
+sha256sums=('SKIP')
+
+
+package() {
+  install -d "$pkgdir/usr/share/pw99" "$pkgdir/etc/pw99" "$pkgdir/srv/www/pw99"
+  cp -a "$srcdir/99-master/." "$pkgdir/usr/share/pw99/"
+  rm -f "$pkgdir/usr/share/pw99/pw99-config.php"
+  install -Dm755 "$startdir/pw99-install" "$pkgdir/usr/share/pw99/pw99-install"
+  install -Dm644 "$startdir/pw99.conf" "$pkgdir/usr/share/pw99/nginx/pw99.conf"
+}

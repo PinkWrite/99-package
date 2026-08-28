@@ -1,0 +1,15 @@
+#!/usr/bin/make -f
+%:
+	dh $@
+
+override_dh_auto_build:
+	rm -rf src-app
+	git clone --depth 1 -b master https://github.com/PinkWrite/99.git src-app
+		true
+
+override_dh_auto_install:
+	install -d debian/pw99-git/usr/share/pw99 debian/pw99-git/etc/pw99 debian/pw99-git/srv/www/pw99 debian/pw99-git/usr/share/pw99/nginx
+	cp -a src-app/. debian/pw99-git/usr/share/pw99/
+	rm -f debian/pw99-git/usr/share/pw99/pw99-config.php
+	install -Dm755 pw99-install debian/pw99-git/usr/share/pw99/pw99-install
+	install -Dm644 pw99.conf debian/pw99-git/usr/share/pw99/nginx/pw99.conf

@@ -1,2 +1,26 @@
-# 99-package
-The package builder for 99 on Linux
+# pw99-package
+
+Linux package builders for [PinkWrite 99 (PHP + MariaDB)](https://github.com/PinkWrite/99). Layout matches [701bio](https://github.com/JesseSteele/701/tree/master/701bio).
+
+Repo root is this directory (like `701/701bio/`).
+
+| tree | package names |
+|---|---|
+| `php-bin` | `pw99.deb`, `pw99-1.0.0-1.noarch.rpm`, `pw99-1.0.0-1-any.pkg.tar.zst` |
+| `php-git` | `pw99-git.deb`, `pw99-git-1.0.0-1.noarch.rpm`, `pw99-git-1.0.0-1-any.pkg.tar.zst` |
+| `php-tar` | `pw99-tar.deb`, `pw99-tar-1.0.0-1.noarch.rpm`, `pw99-tar-1.0.0-1-any.pkg.tar.zst` |
+
+The three trees conflict/replace each other. `php-bin` is the main package name (no `-bin` suffix).
+
+Same installer in every tree: `pw99-install`. Passwordless by default.
+
+```
+sudo pw99-install
+sudo pw99-install --webroot /srv/www/vapps/pw99.inkisaverb.com --nginx-server-name inkisaverb.com --url https://inkisaverb.com
+```
+
+`--webroot` (default `/srv/www/pw99`) is a flag or a commented default in the config. Interactive install will not ask for it. Verb passes that flag into this script; the web installer is unchanged.
+
+Config lives at `/etc/pw99/` (FHS). Tarball installs still use `pw99-install` from `contrib/` in the app repo.
+
+Verb itself uses `ink install pw99 -d domain.tld` (ZJZ wget via inkget), not these packages. These packages are for a host that is not a Verber, or for a SysAdmin who wants the distro package.

@@ -1,0 +1,15 @@
+Source: pw99
+Section: web
+Priority: optional
+Maintainer: PinkWrite <write@pinkwrite.com>
+Build-Depends: debhelper-compat (= 13), wget, ca-certificates
+Standards-Version: 4.6.2
+Homepage: https://github.com/PinkWrite/99
+
+Package: pw99
+Architecture: all
+Depends: ${misc:Depends}, php-fpm | php, php-mysql | php-mysqli, nginx | apache2, mariadb-server | mysql-server
+Conflicts: pw99, pw99-git, pw99-tar
+Replaces: pw99, pw99-git, pw99-tar
+Description: PinkWrite 99 (PHP + MariaDB)
+ Writing classroom CMS. PHP 8 and MariaDB, same class of host as WordPress.
