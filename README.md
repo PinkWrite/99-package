@@ -6,18 +6,20 @@ Repo root is this directory (like `701/701bio/`).
 
 | tree | package names |
 |---|---|
-| `php-bin` | `pw99.deb`, `pw99-1.0.0-1.noarch.rpm`, `pw99-1.0.0-1-any.pkg.tar.zst` |
-| `php-git` | `pw99-git.deb`, `pw99-git-1.0.0-1.noarch.rpm`, `pw99-git-1.0.0-1-any.pkg.tar.zst` |
-| `php-tar` | `pw99-tar.deb`, `pw99-tar-1.0.0-1.noarch.rpm`, `pw99-tar-1.0.0-1-any.pkg.tar.zst` |
+| `bin` | `pw99.deb`, `pw99-1.0.0-1.noarch.rpm`, `pw99-1.0.0-1-any.pkg.tar.zst` |
+| `git` | `pw99-git.deb`, `pw99-git-1.0.0-1.noarch.rpm`, `pw99-git-1.0.0-1-any.pkg.tar.zst` |
+| `tar` | `pw99-tar.deb`, `pw99-tar-1.0.0-1.noarch.rpm`, `pw99-tar-1.0.0-1-any.pkg.tar.zst` |
 
-The three trees conflict/replace each other. `php-bin` is the main package name (no `-bin` suffix).
+The three trees conflict/replace each other. `bin` is the main package name (no `-bin` suffix).
 
 Same installer in every tree: `pw99-install`. Passwordless by default.
 
 ```
 sudo pw99-install
-sudo pw99-install --webroot /srv/www/vapps/pw99.inkisaverb.com --nginx-server-name inkisaverb.com --url https://inkisaverb.com
+sudo pw99-install --webroot /srv/www/vapps/pw99.inkisaverb.com --nginx-server-name 99.inkisaverb.com --url https://99.inkisaverb.com
 ```
+
+Front-facing host is `99.DOMAIN` (Verb: `addsubdomain 99`). Config is `config.php` in the webroot, linked to `/etc/pw99/config`.
 
 `--webroot` (default `/srv/www/pw99`) is a flag or a commented default in the config. Interactive install will not ask for it. Verb passes that flag into this script; the web installer is unchanged.
 
